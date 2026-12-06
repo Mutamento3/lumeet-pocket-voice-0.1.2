@@ -57,3 +57,11 @@ HTTP API 這項沒有音色欄位，聲音代碼直接寫在請求體裡。請�
 
 - `Unable to parse TLS packet header`／伺服器一直印 `Invalid HTTP request received`：URL 寫成 https 了。
 - `HTTP 422 ... JSON decode error ... Extra data`：請求體後面多了東西（預設的 `{}`、多一個 `}`）。
+- `TTS service unknown error: timeout`（連「你好」都逾時）：Operit 等不到伺服器回應，多半是伺服器沒在跑。回終端機第一個分頁看還有沒有 `Uvicorn running`，沒有就重跑 `run.sh`；剛開的話等約 30 秒模型載完再按播放；省電設定沒改的話切出去就會被系統殺掉（見第 1 段）。檢查伺服器：新開分頁跑
+
+  ```
+  curl -m 60 -o /dev/null -w "%{http_code} %{time_total}s
+" -H "Authorization: Bearer 你的密碼" -H "Content-Type: application/json" -d '{"input":"你好","voice":"voice_xxxxxxxx","response_format":"mp3"}' http://127.0.0.1:7860/v1/audio/speech
+  ```
+
+  印 `000`＝伺服器沒在跑；印 `200` 但秒數很長＝手機念太慢，超過 Operit 的等待時間。

@@ -35,6 +35,8 @@
 7. Lumeet：设置 → API 统一管理 → 角色 → 声音来源选「我的服务器（Pocket Voice）」，网址填 `http://127.0.0.1:7860`、填密码，再上传一次声音样本。
 8. 小米、HyperOS：电池设置改「无限制」、开「自动启动」，不然会被系统杀掉。
 
+**Operit 报 `TTS service unknown error: timeout`**（连「你好」都超时）：Operit 等不到服务器回应，多半是服务器没在跑。回 App 确认「开启服务器」还亮着、通知栏小图标还在；刚开的话等约 30 秒模型载完再试；被系统杀掉就照第 8 点改电池设置。用 Operit 自带终端机跑的，看 [Operit 版](android/operit/README.md)最后的「遇到的錯誤」。
+
 ### iPhone 连电脑
 
 1. 电脑装 [Docker Desktop](https://www.docker.com/products/docker-desktop/) 并打开。
